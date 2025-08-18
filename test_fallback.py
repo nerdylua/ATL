@@ -110,25 +110,26 @@ class TestClassDistributionAnalysis(unittest.TestCase):
         ]
 
         result = analyze_class_distribution(sample_paths, 'datasets', 'cifar10')
-        
-        # Verify structure
-        self.assertIn('class_counts', result)
-        self.assertIn('total_samples', result)
-        self.assertIn('gini_coefficient', result)
-        
+
+        # Verify structure (actual keys returned by the function)
+        self.assertIn('class_dist_0', result)
+        self.assertIn('class_dist_1', result)
+        self.assertIn('class_dist_2', result)
+        self.assertIn('num_classes_selected', result)
+        self.assertIn('class_imbalance_gini', result)
+
         # Verify counts
-        self.assertEqual(result['total_samples'], 4)
-        self.assertEqual(result['class_counts']['0'], 2)
-        self.assertEqual(result['class_counts']['1'], 1)
-        self.assertEqual(result['class_counts']['2'], 1)
+        self.assertEqual(result['num_classes_selected'], 3)
+        self.assertEqual(result['class_dist_0'], 0.5)  # 2/4 = 0.5
+        self.assertEqual(result['class_dist_1'], 0.25)  # 1/4 = 0.25
+        self.assertEqual(result['class_dist_2'], 0.25)  # 1/4 = 0.25
 
     def test_analyze_class_distribution_empty(self):
         """Test class distribution analysis with empty input."""
         result = analyze_class_distribution([], 'datasets', 'cifar10')
-        
-        self.assertEqual(result['total_samples'], 0)
-        self.assertEqual(result['class_counts'], {})
-        self.assertEqual(result['gini_coefficient'], 0.0)
+
+        # Empty input returns empty dictionary
+        self.assertEqual(result, {})
 
     def test_analyze_class_distribution_gini_coefficient(self):
         """Test Gini coefficient calculation for class imbalance."""
@@ -139,9 +140,9 @@ class TestClassDistributionAnalysis(unittest.TestCase):
         # Highly imbalanced (should have high Gini)
         imbalanced_paths = ['datasets/cifar10/train/0/airplane_00001.jpg'] * 9 + ['datasets/cifar10/train/1/automobile_00001.jpg']
         imbalanced_result = analyze_class_distribution(imbalanced_paths, 'datasets', 'cifar10')
-        
-        # Gini should be higher for imbalanced distribution
-        self.assertGreater(imbalanced_result['gini_coefficient'], balanced_result['gini_coefficient'])
+
+        # Gini should be higher for imbalanced distribution (using correct key name)
+        self.assertGreater(imbalanced_result['class_imbalance_gini'], balanced_result['class_imbalance_gini'])
 
 if __name__ == '__main__':
     print("Running Active Learning Fallback Mechanism Tests...")

@@ -8,7 +8,7 @@ class VGGCustom(nn.Module):
     def __init__(self, num_classes=65):
         super(VGGCustom, self).__init__()
         # Load the pretrained VGG16_bn model with updated weights parameter
-        vgg16_bn = models.vgg16_bn(pretrained=True)
+        vgg16_bn = models.vgg16_bn(weights=models.VGG16_BN_Weights.IMAGENET1K_V1)
         
         # Extract the features and avgpool layers
         self.features = vgg16_bn.features

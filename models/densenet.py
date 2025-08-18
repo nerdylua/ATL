@@ -10,7 +10,7 @@ import torch.nn.functional as F
 class DenseNet(nn.Module):
     def __init__(self, num_classes=10):
         super(DenseNet, self).__init__()
-        self.densenet = models.densenet121(pretrained=True)
+        self.densenet = models.densenet121(weights=models.DenseNet121_Weights.IMAGENET1K_V1)
         self.features = nn.Sequential(*list(self.densenet.children())[:-1])
         # Replace the classifier with a new one for the desired number of classes
         num_ftrs = self.densenet.classifier.in_features
