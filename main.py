@@ -336,7 +336,7 @@ def get_kmeans(models, samples, cycle, args=None, transform_test=None, num_sampl
             try:
                 # Extract features using the model's feature extraction interface
                 _, feat = net(inputs, is_feat=True)
-                feats.append(np.array(torch.squeeze(feat).cpu()))
+                feats.append(torch.squeeze(feat).cpu().numpy())
             except Exception as e:
                 error_msg = f"Feature extraction failed: {e}"
                 if 'logger' in globals():

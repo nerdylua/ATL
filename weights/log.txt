@@ -122,3 +122,4 @@
 2025-08-19 09:39:22 - Rotation - INFO - Train:[11] Loss: 0.122 | Acc: 95.493
 2025-08-19 09:39:30 - Rotation - INFO - Va;:[11] Loss: 0.097 | Acc: 96.510
 2025-08-19 09:39:38 - Rotation - INFO - Test:[48] Loss: 0.097 | Acc: 96.510
+2025-08-19 09:43:32 - kmeans - INFO - Namespace(dataset='cifar10', net='vgg16', datapath='datasets', kmeans='Kmeans', load='weights')

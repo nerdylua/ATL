@@ -70,7 +70,7 @@ def test(epoch):
                 loss4 = criterion(outputs3, targets3)
                 loss = (loss1 + loss2 + loss3 + loss4)/4.
                 losses.append(loss.item())
-                feats.append(np.array(torch.squeeze(feat).cpu()))
+                feats.append(torch.squeeze(feat).cpu().numpy())
                 paths.append(path)
                 pbar.update(1)
 
