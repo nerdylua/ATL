@@ -1,0 +1,68 @@
+# Python cache / compiled
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.dll
+*.a
+*.o
+*.obj
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# Markdown Files
+Markdown/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & runtime outputs
+nohup.out
+*.log
+log.csv
+cycle_*_metrics.json
+main_best.txt
+
+# Large raw dataset archives (avoid committing)
+data/*.tar.gz
+data/*.zip
+data/*.tgz
+data/*.tar
+
+# Model weights & large artifacts (uncomment if you want to exclude all)
+weights/*.pth
+weights/*.npy
+weights/feats_*.npy
+weights/unlabeled_pool.txt
+weights/checkpoint_*.pth
+
+# Intermediate numpy arrays / caches
+feats_*.npy
+*.npy
+
+# Coverage / testing
+.coverage
+htmlcov/
+coverage.xml
+pytest_cache/
+
+# Node / frontend (if ever added)
+node_modules/
