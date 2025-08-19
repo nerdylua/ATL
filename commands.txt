@@ -224,7 +224,7 @@ CUDA_VISIBLE_DEVICES=1 python main.py \
 
 # 5.1 DRY RUN BENCHMARK TEST
 # Test benchmarking framework without full execution
-python benchmark_strategies.py \
+CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py \
     --config benchmark_config.json \
     --dry_run
 
@@ -234,38 +234,65 @@ python benchmark_strategies.py \
 
 # 5.2 CUSTOM BENCHMARK CONFIGURATION TEST
 # Test with custom parameters
-python benchmark_strategies.py \
+CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sorted_dataset_path weights/unlabeled_pool.txt \
     --net vgg16 \
     --epochs 3 \
+    --milestones 2 \
     --strategies confidence entropy rand \
     --seeds 0 1 \
     --per_samples_list 5 5 \
+    --addendum 5000 \
+    --beta 1.0 \
+    --first high1st \
+    --sort high2low \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --load_rotation_weights weights/rotation.pth \
     --output_dir custom_benchmark_test \
     --dry_run
 
 # 5.3 MULTI-DATASET BENCHMARK TEST
 # Test different datasets (dry run)
-python benchmark_strategies.py \
+CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py \
     --dataset cifar100 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sorted_dataset_path weights_cifar100/unlabeled_pool.txt \
+    --net vgg16 \
+    --epochs 3 \
+    --milestones 2 \
     --strategies confidence entropy \
     --seeds 0 \
+    --addendum 5000 \
+    --beta 1.0 \
+    --first high1st \
+    --sort high2low \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --load_rotation_weights weights_cifar100/rotation.pth \
     --output_dir cifar100_benchmark_test \
     --dry_run
 
 # 5.4 MULTI-ARCHITECTURE BENCHMARK TEST
 # Test different network architectures (dry run)
-python benchmark_strategies.py \
+CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py \
     --net resnet18 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sorted_dataset_path weights_resnet18/unlabeled_pool.txt \
+    --epochs 3 \
+    --milestones 2 \
     --strategies confidence entropy \
     --seeds 0 \
+    --addendum 5000 \
+    --beta 1.0 \
+    --first high1st \
+    --sort high2low \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --load_rotation_weights weights_resnet18/rotation.pth \
     --output_dir resnet18_benchmark_test \
     --dry_run
 
@@ -277,10 +304,11 @@ python benchmark_strategies.py \
 cat > mini_benchmark_config.json << EOF
 {
   "dataset": "cifar10",
-  "datapath": "DATAPATH",
+  "datapath": "datasets",
   "sorted_dataset_path": "weights/unlabeled_pool.txt",
   "net": "vgg16",
   "epochs": 3,
+  "milestones": [2],
   "batch_size": 128,
   "lr": 0.1,
   "strategies": ["confidence", "entropy", "rand"],
@@ -292,13 +320,14 @@ cat > mini_benchmark_config.json << EOF
   "sort": "high2low",
   "fallback_strategy": "rand",
   "uncertainty_min_var": 1e-6,
+  "load_rotation_weights": "weights/rotation.pth",
   "output_dir": "mini_benchmark_test",
   "dry_run": false
 }
 EOF
 
 # 6.2 EXECUTE MINI BENCHMARK
-python benchmark_strategies.py --config mini_benchmark_config.json
+CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py --config mini_benchmark_config.json
 
 # Expected outputs:
 # - mini_benchmark_test/benchmark_summary.csv
@@ -415,80 +444,115 @@ python example_usage.py --mode test
 # =============================================================================
 
 # 10.1 FALLBACK MECHANISM TRIGGERING TEST
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling confidence \
     --save test_fallback_confidence \
     --epochs 1 \
     --per_samples_list 10 \
     --sorted_dataset_path weights/unlabeled_pool.txt \
     --uncertainty_min_var 1e-2 \
-    --fallback_strategy kmeans
+    --fallback_strategy kmeans \
+    --addendum 5000 \
+    --beta 1.0 \
+    --first high1st \
+    --sort high2low \
+    --load_rotation_weights weights/rotation.pth
 
 # 10.2 ENTROPY FALLBACK TEST
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling entropy \
     --save test_fallback_entropy \
     --epochs 1 \
     --per_samples_list 10 \
     --sorted_dataset_path weights/unlabeled_pool.txt \
     --uncertainty_min_var 1e-2 \
-    --fallback_strategy rand
+    --fallback_strategy rand \
+    --addendum 5000 \
+    --beta 1.0 \
+    --first high1st \
+    --sort high2low \
+    --load_rotation_weights weights/rotation.pth
 
 # 10.3 DIFFERENT FIRST CYCLE RULES TEST
 # Test uniform spacing
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling confidence \
     --save test_first_uni \
     --epochs 2 \
     --per_samples_list 5 5 \
     --sorted_dataset_path weights/unlabeled_pool.txt \
-    --first uni
+    --first uni \
+    --addendum 5000 \
+    --beta 1.0 \
+    --sort high2low \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --load_rotation_weights weights/rotation.pth
 
 # Test random full pool
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling confidence \
     --save test_first_rand_full \
     --epochs 2 \
     --per_samples_list 5 5 \
     --sorted_dataset_path weights/unlabeled_pool.txt \
-    --first rand_full
+    --first rand_full \
+    --addendum 5000 \
+    --beta 1.0 \
+    --sort high2low \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --load_rotation_weights weights/rotation.pth
 
 # 10.4 DIFFERENT POOL INITIALIZATION TEST
 # Test full pool initialization
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling confidence \
     --save test_init_full \
     --epochs 2 \
     --per_samples_list 5 5 \
     --sorted_dataset_path weights/unlabeled_pool.txt \
-    --init_pool full
+    --init_pool full \
+    --addendum 5000 \
+    --beta 1.0 \
+    --first high1st \
+    --sort high2low \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --load_rotation_weights weights/rotation.pth
 
 # 10.5 SMALL DATASET TEST
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling confidence \
     --save test_small_dataset \
     --epochs 1 \
     --per_samples_list 50 \
     --sorted_dataset_path weights/unlabeled_pool.txt \
-    --addendum 100
+    --addendum 100 \
+    --beta 1.0 \
+    --first high1st \
+    --sort high2low \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --load_rotation_weights weights/rotation.pth
 
 # Expected behaviors:
 # - Fallback triggering: [confidence] variance X.XXe-XX < 1e-2; fallback=kmeans
@@ -507,6 +571,7 @@ cat > production_benchmark_config.json << EOF
   "sorted_dataset_path": "weights/unlabeled_pool.txt",
   "net": "vgg16",
   "epochs": 50,
+  "milestones": [25, 40],
   "batch_size": 128,
   "lr": 0.1,
   "strategies": ["confidence", "entropy", "kmeans", "rand", "prop"],
@@ -526,20 +591,30 @@ EOF
 
 # 11.2 EXECUTE PRODUCTION BENCHMARK (FULL RESEARCH EXPERIMENT)
 # WARNING: This will take several hours to complete
-python benchmark_strategies.py --config production_benchmark_config.json
+CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py --config production_benchmark_config.json
 
 # 11.3 MULTI-DATASET PRODUCTION BENCHMARKS
 # CIFAR-100 benchmark
 cat > production_cifar100_config.json << EOF
 {
   "dataset": "cifar100",
-  "datapath": "DATAPATH",
+  "datapath": "datasets",
   "sorted_dataset_path": "weights_cifar100/unlabeled_pool.txt",
   "net": "vgg16",
   "epochs": 100,
+  "milestones": [50, 80],
+  "batch_size": 128,
+  "lr": 0.1,
   "strategies": ["confidence", "entropy", "kmeans", "rand", "prop"],
   "seeds": [0, 1, 2, 3, 4],
   "per_samples_list": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+  "addendum": 5000,
+  "beta": 1.0,
+  "first": "high1st",
+  "sort": "high2low",
+  "fallback_strategy": "rand",
+  "uncertainty_min_var": 1e-6,
+  "load_rotation_weights": "weights_cifar100/rotation.pth",
   "output_dir": "production_cifar100_results",
   "dry_run": false
 }
@@ -549,21 +624,31 @@ EOF
 cat > production_svhn_config.json << EOF
 {
   "dataset": "svhn",
-  "datapath": "DATAPATH",
+  "datapath": "datasets",
   "sorted_dataset_path": "weights_svhn/unlabeled_pool.txt",
   "net": "vgg16",
   "epochs": 100,
+  "milestones": [50, 80],
+  "batch_size": 128,
+  "lr": 0.1,
   "strategies": ["confidence", "entropy", "kmeans", "rand", "prop"],
   "seeds": [0, 1, 2, 3, 4],
   "per_samples_list": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+  "addendum": 5000,
+  "beta": 1.0,
+  "first": "high1st",
+  "sort": "high2low",
+  "fallback_strategy": "rand",
+  "uncertainty_min_var": 1e-6,
+  "load_rotation_weights": "weights_svhn/rotation.pth",
   "output_dir": "production_svhn_results",
   "dry_run": false
 }
 EOF
 
 # Execute multi-dataset benchmarks (uncomment when ready for full experiments)
-# python benchmark_strategies.py --config production_cifar100_config.json
-# python benchmark_strategies.py --config production_svhn_config.json
+# CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py --config production_cifar100_config.json
+# CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py --config production_svhn_config.json
 
 # =============================================================================
 # 12. RESEARCH VALIDATION AND PUBLICATION READINESS
@@ -656,34 +741,3 @@ with open('research_paper_metrics.json', 'w') as f:
 
 print('Research paper metrics saved to research_paper_metrics.json')
 "
-
-# =============================================================================
-# 13. FINAL VALIDATION CHECKLIST
-# =============================================================================
-
-echo "=== FINAL VALIDATION CHECKLIST ==="
-echo "✅ 1. Environment Setup Complete"
-echo "✅ 2. Unit Tests Passed"
-echo "✅ 3. Transfer Learning Pipeline Validated"
-echo "✅ 4. All Sampling Strategies Tested"
-echo "✅ 5. Benchmarking Framework Validated"
-echo "✅ 6. Analysis Tools Working"
-echo "✅ 7. Visualization Tools Working"
-echo "✅ 8. Edge Cases Handled"
-echo "✅ 9. Production Benchmarks Ready"
-echo "✅ 10. Statistical Analysis Complete"
-echo ""
-echo "🎉 PROJECT IS READY FOR RESEARCH PUBLICATION! 🎉"
-echo ""
-echo "Generated outputs for research paper:"
-echo "- production_benchmark_results/benchmark_summary.csv"
-echo "- production_benchmark_results/benchmark_statistics.csv"
-echo "- production_analysis_results/benchmark_sanity_summary.json"
-echo "- publication_plots/*.png"
-echo "- research_paper_metrics.json"
-echo ""
-echo "Next steps:"
-echo "1. Run production benchmarks for full experimental results"
-echo "2. Use generated plots and metrics in research paper"
-echo "3. Include statistical significance analysis"
-echo "4. Document methodology using this validated framework"
