@@ -94,8 +94,13 @@ def generate_experiment_command(args, strategy: str, seed: int, output_subdir: s
         '--datapath', args.datapath,
         '--sampling', strategy,
         '--save', output_subdir,
-        '--epochs', str(args.epochs),
-        '--milestones'] + [str(m) for m in args.milestones] + [
+        '--epochs', str(args.epochs)]
+
+    # Only add milestones if they exist
+    if args.milestones:
+        cmd.extend(['--milestones'] + [str(m) for m in args.milestones])
+
+    cmd.extend([
         '--batch_size', str(args.batch_size),
         '--lr', str(args.lr),
         '--addendum', str(args.addendum),
@@ -104,7 +109,7 @@ def generate_experiment_command(args, strategy: str, seed: int, output_subdir: s
         '--sort', args.sort,
         '--fallback_strategy', args.fallback_strategy,
         '--uncertainty_min_var', str(args.uncertainty_min_var),
-        '--per_samples_list'] + [str(x) for x in args.per_samples_list]
+        '--per_samples_list'] + [str(x) for x in args.per_samples_list])
     
     if args.sorted_dataset_path:
         cmd.extend(['--sorted_dataset_path', args.sorted_dataset_path])
@@ -123,9 +128,14 @@ def run_single_experiment(cmd: List[str], experiment_id: str) -> Dict[str, Any]:
     start_time = time.time()
     
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        # Add timeout to prevent hanging (30 minutes max per experiment)
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=1800)
         success = True
         error_msg = None
+    except subprocess.TimeoutExpired as e:
+        logger.error(f"Experiment {experiment_id} timed out after 30 minutes")
+        success = False
+        error_msg = f"Timeout after 30 minutes: {e}"
     except subprocess.CalledProcessError as e:
         logger.error(f"Experiment {experiment_id} failed: {e}")
         logger.error(f"STDOUT: {e.stdout}")
@@ -291,15 +301,45 @@ def main():
         env = os.environ.copy()
         env['PYTHONHASHSEED'] = str(exp['seed'])
         
-        # Modify command to include seed setting
-        full_cmd = ['python', '-c', 
-                   f"import random, numpy as np, torch; "
-                   f"random.seed({exp['seed']}); np.random.seed({exp['seed']}); torch.manual_seed({exp['seed']}); "
-                   f"exec(open('main.py').read())"] + exp['cmd'][2:]  # Skip 'python main.py'
+        # Create a simple wrapper script that sets seeds and runs main.py
+        wrapper_script = f"""
+import random
+import numpy as np
+import torch
+import subprocess
+import sys
+import os
+
+# Set seeds for reproducibility
+random.seed({exp['seed']})
+np.random.seed({exp['seed']})
+torch.manual_seed({exp['seed']})
+
+# Run the main.py command
+cmd = {repr(exp['cmd'])}
+env = dict(os.environ)
+env['PYTHONHASHSEED'] = str({exp['seed']})
+result = subprocess.run(cmd, env=env)
+sys.exit(result.returncode)
+"""
+
+        # Write wrapper script to temporary file
+        import tempfile
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False) as f:
+            f.write(wrapper_script)
+            wrapper_path = f.name
+
+        full_cmd = ['python', wrapper_path]
         
         result = run_single_experiment(full_cmd, exp['id'])
         results.append(result)
-        
+
+        # Clean up temporary wrapper file
+        try:
+            os.unlink(wrapper_path)
+        except:
+            pass
+
         if not result['success']:
             logger.error(f"Experiment {exp['id']} failed, continuing with next experiment")
     
