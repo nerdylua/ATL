@@ -99,7 +99,9 @@ CUDA_VISIBLE_DEVICES=1 python main.py \
     --datapath datasets \
     --sampling confidence \
     --save test_confidence \
-    --epochs 20 \
+    --epochs 30 \
+    --patience 25 \
+    --milestones 15 25 \
     --per_samples_list 10 10 10 10 10 \
     --sorted_dataset_path weights/unlabeled_pool.txt \
     --fallback_strategy rand \
@@ -117,57 +119,98 @@ CUDA_VISIBLE_DEVICES=1 python main.py \
     --datapath datasets \
     --sampling entropy \
     --save test_entropy \
-    --epochs 20 \
+    --epochs 30 \
+    --patience 25 \
+    --milestones 15 25 \
     --per_samples_list 10 10 10 10 10 \
     --sorted_dataset_path weights/unlabeled_pool.txt \
-    --fallback_strategy kmeans \
+    --fallback_strategy rand \
     --uncertainty_min_var 1e-6 \
+    --first high1st \
+    --sort high2low \
+    --beta 1.0 \
     --addendum 5000 \
     --load_rotation_weights weights/rotation.pth
 
 # 4.3 K-MEANS SAMPLING TEST
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling kmeans \
     --save test_kmeans \
-    --epochs 5 \
-    --per_samples_list 5 5 5 \
-    --sorted_dataset_path weights/unlabeled_pool.txt
+    --epochs 30 \
+    --patience 25 \
+    --milestones 15 25 \
+    --per_samples_list 10 10 10 10 10 \
+    --sorted_dataset_path weights/unlabeled_pool.txt \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --first high1st \
+    --sort high2low \
+    --beta 1.0 \
+    --addendum 5000 \
+    --load_rotation_weights weights/rotation.pth
 
 # 4.4 RANDOM SAMPLING TEST (BASELINE)
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling rand \
     --save test_random \
-    --epochs 5 \
-    --per_samples_list 5 5 5 \
-    --sorted_dataset_path weights/unlabeled_pool.txt
+    --epochs 30 \
+    --patience 25 \
+    --milestones 15 25 \
+    --per_samples_list 10 10 10 10 10 \
+    --sorted_dataset_path weights/unlabeled_pool.txt \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --first high1st \
+    --sort high2low \
+    --beta 1.0 \
+    --addendum 5000 \
+    --load_rotation_weights weights/rotation.pth
 
 # 4.5 PROPORTIONAL SAMPLING TEST
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling prop \
     --save test_proportional \
-    --epochs 5 \
-    --per_samples_list 5 5 5 \
-    --sorted_dataset_path weights/unlabeled_pool.txt
+    --epochs 30 \
+    --patience 25 \
+    --milestones 15 25 \
+    --per_samples_list 10 10 10 10 10 \
+    --sorted_dataset_path weights/unlabeled_pool.txt \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --first high1st \
+    --sort high2low \
+    --beta 1.0 \
+    --addendum 5000 \
+    --load_rotation_weights weights/rotation.pth
 
 # 4.6 CLASS-BALANCED SAMPLING TEST
-python main.py \
+CUDA_VISIBLE_DEVICES=1 python main.py \
     --net vgg16 \
     --dataset cifar10 \
-    --datapath DATAPATH \
+    --datapath datasets \
     --sampling class_balanced \
     --save test_class_balanced \
-    --epochs 5 \
-    --per_samples_list 5 5 5 \
-    --sorted_dataset_path weights/unlabeled_pool.txt
+    --epochs 30 \
+    --patience 25 \
+    --milestones 15 25 \
+    --per_samples_list 10 10 10 10 10 \
+    --sorted_dataset_path weights/unlabeled_pool.txt \
+    --fallback_strategy rand \
+    --uncertainty_min_var 1e-6 \
+    --first high1st \
+    --sort high2low \
+    --beta 1.0 \
+    --addendum 5000 \
+    --load_rotation_weights weights/rotation.pth
 
 # Expected outputs for each test:
 # - test_*/cycle_*_metrics.json files with performance metrics

@@ -56,7 +56,7 @@ def get_args():
     parser.add_argument('--momentum', default=0.9, type=float, help='Momentum for optimizer.')
     parser.add_argument('--weight_decay', default=5e-4, type=float, help='Weight decay for optimizer.')
     parser.add_argument('--start_epoch', default=0, type=int, help='starting epoch')
-    parser.add_argument('--patience', default=15, type=int, help='patience for early stopping')
+    parser.add_argument('--patience', default=25, type=int, help='patience for early stopping')
 
     args = parser.parse_args()
     print(f'saving in {args.save}')
@@ -80,11 +80,17 @@ class EarlyStopping:
         self.early_stop = False
 
     def __call__(self, val_loss, val_acc):
-        # Check for improvement in validation loss and accuracy
-        if val_loss < self.best_loss: #and val_acc > self.best_acc:
-            self.best_loss = min(val_loss, self.best_loss)
-            self.best_acc = max(val_acc, self.best_acc)
-            self.counter = 0  # Reset counter if there is an improvement
+        # Check for improvement in validation loss OR accuracy (more flexible)
+        improved = False
+        if val_loss < self.best_loss:
+            self.best_loss = val_loss
+            improved = True
+        if val_acc > self.best_acc:
+            self.best_acc = val_acc
+            improved = True
+
+        if improved:
+            self.counter = 0  # Reset counter if there is any improvement
         else:
             self.counter += 1  # Increment counter if no improvement
             if self.counter >= self.patience:
@@ -722,11 +728,13 @@ if __name__ == '__main__':
             train_loss, train_acc = train(models, criterion, optimizers, epoch)
             val_loss, val_acc = validate(models, criterion, epoch, cycle)
             present_time = time.time()
-            epochs_before = epoch - args.start_epoch + 1 + cycle * args.epochs
-            epochs_after = args.epochs - epoch - 1 + (args.cycles - cycle - 1) * args.epochs
-            if epochs_before > 3:  # Only estimate after 3 epochs
-                avg_epoch_time = (present_time - start_time) / epochs_before
-                eta = avg_epoch_time * epochs_after
+            # Calculate total epochs completed and remaining
+            epochs_completed = epoch + 1 + cycle * args.epochs
+            epochs_remaining = (args.epochs - epoch - 1) + (args.cycles - cycle - 1) * args.epochs
+
+            if epochs_completed > 3:  # Only estimate after 3 epochs
+                avg_epoch_time = (present_time - start_time) / epochs_completed
+                eta = avg_epoch_time * epochs_remaining
                 eta_str = time.strftime("%dd %H:%M:%S", time.gmtime(eta))
                 print(f"Avg epoch time: {avg_epoch_time:.2f}s, Eta: {eta_str}")
             else:

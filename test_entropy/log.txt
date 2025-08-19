@@ -1,0 +1,425 @@
+2025-08-20 04:43:05 - main - INFO - Namespace(dataset='cifar10', datapath='datasets', net='vgg16', sorted_dataset_path='weights/unlabeled_pool.txt', sort='high2low', first='high1st', sampling='entropy', fallback_strategy='rand', uncertainty_min_var=1e-06, init_pool='window', cycles=5, start_cycle=0, beta=1.0, resume=None, load_rotation_weights='weights/rotation.pth', save='test_entropy', addendum=5000, milestones=[15, 25], epochs=30, batch_size=128, lr=0.1, per_samples_list=[10, 10, 10, 10, 10], momentum=0.9, weight_decay=0.0005, start_epoch=0, patience=25, num_images=50000, num_classes=10)
+2025-08-20 04:43:05 - main - INFO - ==> Saving in test_entropy
+2025-08-20 04:43:05 - main - INFO - Cycle: 0
+2025-08-20 04:43:05 - main - INFO - Loaded sorted dataset from transfer learning: 50000 samples
+2025-08-20 04:43:05 - main - INFO - Cycle 0: initial pool size=5000 init_pool=window
+2025-08-20 04:43:05 - main - INFO - Cycle 0: Added 5000 new samples, total labeled: 5000
+2025-08-20 04:43:05 - main - INFO - >> Labeled length: 5000
+2025-08-20 04:43:07 - main - INFO - Train:[0] Loss: 1.802 | Acc: 33.980
+2025-08-20 04:43:08 - main - INFO - Validation: [0] Loss: 7.899 | Acc: 15.260
+2025-08-20 04:43:08 - main - INFO - Saved main_0.pth with val_acc=15.260!
+2025-08-20 04:43:09 - main - INFO - Train:[1] Loss: 1.636 | Acc: 40.720
+2025-08-20 04:43:10 - main - INFO - Validation: [1] Loss: 1.859 | Acc: 40.300
+2025-08-20 04:43:11 - main - INFO - Saved main_0.pth with val_acc=40.300!
+2025-08-20 04:43:12 - main - INFO - Train:[2] Loss: 1.422 | Acc: 47.840
+2025-08-20 04:43:13 - main - INFO - Validation: [2] Loss: 2.571 | Acc: 33.820
+2025-08-20 04:43:14 - main - INFO - Train:[3] Loss: 1.382 | Acc: 50.120
+2025-08-20 04:43:15 - main - INFO - Validation: [3] Loss: 1.571 | Acc: 50.760
+2025-08-20 04:43:16 - main - INFO - Saved main_0.pth with val_acc=50.760!
+2025-08-20 04:43:17 - main - INFO - Train:[4] Loss: 1.401 | Acc: 49.320
+2025-08-20 04:43:18 - main - INFO - Validation: [4] Loss: 1.514 | Acc: 45.240
+2025-08-20 04:43:20 - main - INFO - Train:[5] Loss: 1.225 | Acc: 57.260
+2025-08-20 04:43:21 - main - INFO - Validation: [5] Loss: 1.942 | Acc: 38.940
+2025-08-20 04:43:22 - main - INFO - Train:[6] Loss: 1.635 | Acc: 40.820
+2025-08-20 04:43:23 - main - INFO - Validation: [6] Loss: 1.851 | Acc: 37.880
+2025-08-20 04:43:24 - main - INFO - Train:[7] Loss: 1.419 | Acc: 49.820
+2025-08-20 04:43:25 - main - INFO - Validation: [7] Loss: 2.586 | Acc: 27.480
+2025-08-20 04:43:27 - main - INFO - Train:[8] Loss: 1.244 | Acc: 56.900
+2025-08-20 04:43:28 - main - INFO - Validation: [8] Loss: 2.203 | Acc: 32.840
+2025-08-20 04:43:29 - main - INFO - Train:[9] Loss: 1.275 | Acc: 55.800
+2025-08-20 04:43:30 - main - INFO - Validation: [9] Loss: 1.252 | Acc: 56.900
+2025-08-20 04:43:31 - main - INFO - Saved main_0.pth with val_acc=56.900!
+2025-08-20 04:43:32 - main - INFO - Train:[10] Loss: 1.125 | Acc: 61.880
+2025-08-20 04:43:33 - main - INFO - Validation: [10] Loss: 1.620 | Acc: 47.480
+2025-08-20 04:43:34 - main - INFO - Train:[11] Loss: 1.215 | Acc: 58.040
+2025-08-20 04:43:35 - main - INFO - Validation: [11] Loss: 1.836 | Acc: 42.980
+2025-08-20 04:43:36 - main - INFO - Train:[12] Loss: 1.022 | Acc: 63.620
+2025-08-20 04:43:37 - main - INFO - Validation: [12] Loss: 1.420 | Acc: 54.980
+2025-08-20 04:43:39 - main - INFO - Train:[13] Loss: 0.970 | Acc: 66.720
+2025-08-20 04:43:40 - main - INFO - Validation: [13] Loss: 1.139 | Acc: 62.180
+2025-08-20 04:43:40 - main - INFO - Saved main_0.pth with val_acc=62.180!
+2025-08-20 04:43:41 - main - INFO - Train:[14] Loss: 0.960 | Acc: 67.280
+2025-08-20 04:43:42 - main - INFO - Validation: [14] Loss: 1.126 | Acc: 63.860
+2025-08-20 04:43:42 - main - INFO - Saved main_0.pth with val_acc=63.860!
+2025-08-20 04:43:44 - main - INFO - Train:[15] Loss: 0.796 | Acc: 73.600
+2025-08-20 04:43:45 - main - INFO - Validation: [15] Loss: 0.654 | Acc: 78.520
+2025-08-20 04:43:45 - main - INFO - Saved main_0.pth with val_acc=78.520!
+2025-08-20 04:43:46 - main - INFO - Train:[16] Loss: 0.680 | Acc: 77.840
+2025-08-20 04:43:47 - main - INFO - Validation: [16] Loss: 0.576 | Acc: 80.840
+2025-08-20 04:43:47 - main - INFO - Saved main_0.pth with val_acc=80.840!
+2025-08-20 04:43:48 - main - INFO - Train:[17] Loss: 0.615 | Acc: 79.880
+2025-08-20 04:43:49 - main - INFO - Validation: [17] Loss: 0.522 | Acc: 82.820
+2025-08-20 04:43:50 - main - INFO - Saved main_0.pth with val_acc=82.820!
+2025-08-20 04:43:51 - main - INFO - Train:[18] Loss: 0.596 | Acc: 80.120
+2025-08-20 04:43:52 - main - INFO - Validation: [18] Loss: 0.494 | Acc: 83.760
+2025-08-20 04:43:52 - main - INFO - Saved main_0.pth with val_acc=83.760!
+2025-08-20 04:43:54 - main - INFO - Train:[19] Loss: 0.581 | Acc: 81.040
+2025-08-20 04:43:55 - main - INFO - Validation: [19] Loss: 0.520 | Acc: 82.940
+2025-08-20 04:43:56 - main - INFO - Train:[20] Loss: 0.538 | Acc: 82.040
+2025-08-20 04:43:57 - main - INFO - Validation: [20] Loss: 0.449 | Acc: 85.380
+2025-08-20 04:43:57 - main - INFO - Saved main_0.pth with val_acc=85.380!
+2025-08-20 04:43:58 - main - INFO - Train:[21] Loss: 0.512 | Acc: 83.080
+2025-08-20 04:43:59 - main - INFO - Validation: [21] Loss: 0.449 | Acc: 85.620
+2025-08-20 04:44:00 - main - INFO - Saved main_0.pth with val_acc=85.620!
+2025-08-20 04:44:01 - main - INFO - Train:[22] Loss: 0.508 | Acc: 83.600
+2025-08-20 04:44:02 - main - INFO - Validation: [22] Loss: 0.422 | Acc: 85.880
+2025-08-20 04:44:02 - main - INFO - Saved main_0.pth with val_acc=85.880!
+2025-08-20 04:44:03 - main - INFO - Train:[23] Loss: 0.498 | Acc: 83.560
+2025-08-20 04:44:04 - main - INFO - Validation: [23] Loss: 0.404 | Acc: 86.720
+2025-08-20 04:44:05 - main - INFO - Saved main_0.pth with val_acc=86.720!
+2025-08-20 04:44:06 - main - INFO - Train:[24] Loss: 0.454 | Acc: 84.660
+2025-08-20 04:44:07 - main - INFO - Validation: [24] Loss: 0.385 | Acc: 87.700
+2025-08-20 04:44:07 - main - INFO - Saved main_0.pth with val_acc=87.700!
+2025-08-20 04:44:08 - main - INFO - Train:[25] Loss: 0.406 | Acc: 86.620
+2025-08-20 04:44:09 - main - INFO - Validation: [25] Loss: 0.357 | Acc: 88.460
+2025-08-20 04:44:10 - main - INFO - Saved main_0.pth with val_acc=88.460!
+2025-08-20 04:44:11 - main - INFO - Train:[26] Loss: 0.402 | Acc: 86.660
+2025-08-20 04:44:12 - main - INFO - Validation: [26] Loss: 0.352 | Acc: 88.560
+2025-08-20 04:44:12 - main - INFO - Saved main_0.pth with val_acc=88.560!
+2025-08-20 04:44:13 - main - INFO - Train:[27] Loss: 0.413 | Acc: 86.960
+2025-08-20 04:44:14 - main - INFO - Validation: [27] Loss: 0.348 | Acc: 88.700
+2025-08-20 04:44:15 - main - INFO - Saved main_0.pth with val_acc=88.700!
+2025-08-20 04:44:16 - main - INFO - Train:[28] Loss: 0.401 | Acc: 86.860
+2025-08-20 04:44:17 - main - INFO - Validation: [28] Loss: 0.341 | Acc: 88.840
+2025-08-20 04:44:17 - main - INFO - Saved main_0.pth with val_acc=88.840!
+2025-08-20 04:44:18 - main - INFO - Train:[29] Loss: 0.401 | Acc: 87.360
+2025-08-20 04:44:19 - main - INFO - Validation: [29] Loss: 0.343 | Acc: 89.120
+2025-08-20 04:44:20 - main - INFO - Saved main_0.pth with val_acc=89.120!
+2025-08-20 04:44:21 - main - INFO - Test: [29] Loss: 1.335 | Acc: 62.500
+2025-08-20 04:44:21 - main - INFO - Cycle: 1
+2025-08-20 04:44:21 - main - INFO - Cycle 1: sample range: 5000 -> 10000 (length: 5000, unlabeled length: 5000)
+2025-08-20 04:44:35 - main - INFO - Cycle 1: Added 5000 new samples, total labeled: 10000
+2025-08-20 04:44:35 - main - INFO - >> Labeled length: 10000
+2025-08-20 04:44:38 - main - INFO - Train:[0] Loss: 0.963 | Acc: 67.560
+2025-08-20 04:44:40 - main - INFO - Validation: [0] Loss: 0.995 | Acc: 67.550
+2025-08-20 04:44:40 - main - INFO - Saved main_1.pth with val_acc=67.550!
+2025-08-20 04:44:42 - main - INFO - Train:[1] Loss: 0.930 | Acc: 68.080
+2025-08-20 04:44:44 - main - INFO - Validation: [1] Loss: 1.073 | Acc: 64.550
+2025-08-20 04:44:46 - main - INFO - Train:[2] Loss: 0.893 | Acc: 69.720
+2025-08-20 04:44:48 - main - INFO - Validation: [2] Loss: 1.154 | Acc: 62.840
+2025-08-20 04:44:50 - main - INFO - Train:[3] Loss: 0.818 | Acc: 72.390
+2025-08-20 04:44:52 - main - INFO - Validation: [3] Loss: 1.420 | Acc: 57.720
+2025-08-20 04:44:54 - main - INFO - Train:[4] Loss: 0.823 | Acc: 72.060
+2025-08-20 04:44:56 - main - INFO - Validation: [4] Loss: 1.442 | Acc: 54.460
+2025-08-20 04:44:59 - main - INFO - Train:[5] Loss: 0.807 | Acc: 73.210
+2025-08-20 04:45:00 - main - INFO - Validation: [5] Loss: 1.286 | Acc: 61.430
+2025-08-20 04:45:03 - main - INFO - Train:[6] Loss: 0.767 | Acc: 73.990
+2025-08-20 04:45:04 - main - INFO - Validation: [6] Loss: 0.858 | Acc: 71.570
+2025-08-20 04:45:05 - main - INFO - Saved main_1.pth with val_acc=71.570!
+2025-08-20 04:45:07 - main - INFO - Train:[7] Loss: 0.743 | Acc: 74.920
+2025-08-20 04:45:09 - main - INFO - Validation: [7] Loss: 0.808 | Acc: 73.900
+2025-08-20 04:45:09 - main - INFO - Saved main_1.pth with val_acc=73.900!
+2025-08-20 04:45:11 - main - INFO - Train:[8] Loss: 0.723 | Acc: 75.840
+2025-08-20 04:45:13 - main - INFO - Validation: [8] Loss: 1.426 | Acc: 61.900
+2025-08-20 04:45:16 - main - INFO - Train:[9] Loss: 0.831 | Acc: 72.410
+2025-08-20 04:45:17 - main - INFO - Validation: [9] Loss: 0.958 | Acc: 69.410
+2025-08-20 04:45:20 - main - INFO - Train:[10] Loss: 0.699 | Acc: 76.440
+2025-08-20 04:45:21 - main - INFO - Validation: [10] Loss: 0.890 | Acc: 71.300
+2025-08-20 04:45:24 - main - INFO - Train:[11] Loss: 0.673 | Acc: 77.370
+2025-08-20 04:45:26 - main - INFO - Validation: [11] Loss: 0.984 | Acc: 69.220
+2025-08-20 04:45:28 - main - INFO - Train:[12] Loss: 0.675 | Acc: 77.130
+2025-08-20 04:45:30 - main - INFO - Validation: [12] Loss: 0.763 | Acc: 74.630
+2025-08-20 04:45:30 - main - INFO - Saved main_1.pth with val_acc=74.630!
+2025-08-20 04:45:32 - main - INFO - Train:[13] Loss: 0.634 | Acc: 79.170
+2025-08-20 04:45:34 - main - INFO - Validation: [13] Loss: 0.693 | Acc: 76.770
+2025-08-20 04:45:34 - main - INFO - Saved main_1.pth with val_acc=76.770!
+2025-08-20 04:45:37 - main - INFO - Train:[14] Loss: 0.649 | Acc: 78.080
+2025-08-20 04:45:38 - main - INFO - Validation: [14] Loss: 0.742 | Acc: 75.800
+2025-08-20 04:45:41 - main - INFO - Train:[15] Loss: 0.443 | Acc: 85.300
+2025-08-20 04:45:43 - main - INFO - Validation: [15] Loss: 0.318 | Acc: 89.860
+2025-08-20 04:45:43 - main - INFO - Saved main_1.pth with val_acc=89.860!
+2025-08-20 04:45:46 - main - INFO - Train:[16] Loss: 0.339 | Acc: 88.870
+2025-08-20 04:45:47 - main - INFO - Validation: [16] Loss: 0.271 | Acc: 91.360
+2025-08-20 04:45:48 - main - INFO - Saved main_1.pth with val_acc=91.360!
+2025-08-20 04:45:50 - main - INFO - Train:[17] Loss: 0.309 | Acc: 89.620
+2025-08-20 04:45:52 - main - INFO - Validation: [17] Loss: 0.243 | Acc: 92.540
+2025-08-20 04:45:52 - main - INFO - Saved main_1.pth with val_acc=92.540!
+2025-08-20 04:45:54 - main - INFO - Train:[18] Loss: 0.281 | Acc: 90.860
+2025-08-20 04:45:56 - main - INFO - Validation: [18] Loss: 0.221 | Acc: 93.070
+2025-08-20 04:45:56 - main - INFO - Saved main_1.pth with val_acc=93.070!
+2025-08-20 04:45:59 - main - INFO - Train:[19] Loss: 0.271 | Acc: 90.990
+2025-08-20 04:46:00 - main - INFO - Validation: [19] Loss: 0.216 | Acc: 93.160
+2025-08-20 04:46:01 - main - INFO - Saved main_1.pth with val_acc=93.160!
+2025-08-20 04:46:03 - main - INFO - Train:[20] Loss: 0.236 | Acc: 92.060
+2025-08-20 04:46:05 - main - INFO - Validation: [20] Loss: 0.189 | Acc: 94.000
+2025-08-20 04:46:05 - main - INFO - Saved main_1.pth with val_acc=94.000!
+2025-08-20 04:46:08 - main - INFO - Train:[21] Loss: 0.237 | Acc: 92.280
+2025-08-20 04:46:09 - main - INFO - Validation: [21] Loss: 0.170 | Acc: 94.620
+2025-08-20 04:46:10 - main - INFO - Saved main_1.pth with val_acc=94.620!
+2025-08-20 04:46:12 - main - INFO - Train:[22] Loss: 0.221 | Acc: 92.840
+2025-08-20 04:46:14 - main - INFO - Validation: [22] Loss: 0.169 | Acc: 94.450
+2025-08-20 04:46:16 - main - INFO - Train:[23] Loss: 0.200 | Acc: 93.440
+2025-08-20 04:46:18 - main - INFO - Validation: [23] Loss: 0.145 | Acc: 95.540
+2025-08-20 04:46:18 - main - INFO - Saved main_1.pth with val_acc=95.540!
+2025-08-20 04:46:20 - main - INFO - Train:[24] Loss: 0.198 | Acc: 93.560
+2025-08-20 04:46:22 - main - INFO - Validation: [24] Loss: 0.142 | Acc: 95.510
+2025-08-20 04:46:25 - main - INFO - Train:[25] Loss: 0.165 | Acc: 94.740
+2025-08-20 04:46:27 - main - INFO - Validation: [25] Loss: 0.126 | Acc: 96.070
+2025-08-20 04:46:27 - main - INFO - Saved main_1.pth with val_acc=96.070!
+2025-08-20 04:46:29 - main - INFO - Train:[26] Loss: 0.149 | Acc: 95.100
+2025-08-20 04:46:31 - main - INFO - Validation: [26] Loss: 0.121 | Acc: 96.420
+2025-08-20 04:46:31 - main - INFO - Saved main_1.pth with val_acc=96.420!
+2025-08-20 04:46:33 - main - INFO - Train:[27] Loss: 0.155 | Acc: 94.940
+2025-08-20 04:46:35 - main - INFO - Validation: [27] Loss: 0.117 | Acc: 96.390
+2025-08-20 04:46:38 - main - INFO - Train:[28] Loss: 0.147 | Acc: 95.350
+2025-08-20 04:46:39 - main - INFO - Validation: [28] Loss: 0.114 | Acc: 96.480
+2025-08-20 04:46:40 - main - INFO - Saved main_1.pth with val_acc=96.480!
+2025-08-20 04:46:42 - main - INFO - Train:[29] Loss: 0.153 | Acc: 95.130
+2025-08-20 04:46:44 - main - INFO - Validation: [29] Loss: 0.113 | Acc: 96.610
+2025-08-20 04:46:44 - main - INFO - Saved main_1.pth with val_acc=96.610!
+2025-08-20 04:46:45 - main - INFO - Test: [29] Loss: 1.125 | Acc: 71.230
+2025-08-20 04:46:45 - main - INFO - Cycle: 2
+2025-08-20 04:46:45 - main - INFO - Cycle 2: sample range: 10000 -> 15000 (length: 5000, unlabeled length: 5000)
+2025-08-20 04:46:58 - main - INFO - Cycle 2: Added 5000 new samples, total labeled: 15000
+2025-08-20 04:46:58 - main - INFO - >> Labeled length: 15000
+2025-08-20 04:47:02 - main - INFO - Train:[0] Loss: 0.713 | Acc: 76.547
+2025-08-20 04:47:04 - main - INFO - Validation: [0] Loss: 1.016 | Acc: 68.133
+2025-08-20 04:47:05 - main - INFO - Saved main_2.pth with val_acc=68.133!
+2025-08-20 04:47:08 - main - INFO - Train:[1] Loss: 0.682 | Acc: 77.420
+2025-08-20 04:47:10 - main - INFO - Validation: [1] Loss: 0.946 | Acc: 69.047
+2025-08-20 04:47:11 - main - INFO - Saved main_2.pth with val_acc=69.047!
+2025-08-20 04:47:14 - main - INFO - Train:[2] Loss: 0.658 | Acc: 77.860
+2025-08-20 04:47:17 - main - INFO - Validation: [2] Loss: 1.143 | Acc: 65.340
+2025-08-20 04:47:20 - main - INFO - Train:[3] Loss: 0.644 | Acc: 78.553
+2025-08-20 04:47:23 - main - INFO - Validation: [3] Loss: 0.798 | Acc: 74.553
+2025-08-20 04:47:23 - main - INFO - Saved main_2.pth with val_acc=74.553!
+2025-08-20 04:47:26 - main - INFO - Train:[4] Loss: 0.623 | Acc: 79.367
+2025-08-20 04:47:29 - main - INFO - Validation: [4] Loss: 0.744 | Acc: 75.853
+2025-08-20 04:47:29 - main - INFO - Saved main_2.pth with val_acc=75.853!
+2025-08-20 04:47:33 - main - INFO - Train:[5] Loss: 0.615 | Acc: 79.613
+2025-08-20 04:47:35 - main - INFO - Validation: [5] Loss: 0.625 | Acc: 79.173
+2025-08-20 04:47:35 - main - INFO - Saved main_2.pth with val_acc=79.173!
+2025-08-20 04:47:39 - main - INFO - Train:[6] Loss: 0.628 | Acc: 78.980
+2025-08-20 04:47:41 - main - INFO - Validation: [6] Loss: 0.555 | Acc: 81.660
+2025-08-20 04:47:42 - main - INFO - Saved main_2.pth with val_acc=81.660!
+2025-08-20 04:47:45 - main - INFO - Train:[7] Loss: 0.593 | Acc: 80.640
+2025-08-20 04:47:48 - main - INFO - Validation: [7] Loss: 0.947 | Acc: 69.953
+2025-08-20 04:47:51 - main - INFO - Train:[8] Loss: 0.604 | Acc: 79.700
+2025-08-20 04:47:54 - main - INFO - Validation: [8] Loss: 0.628 | Acc: 79.120
+2025-08-20 04:47:57 - main - INFO - Train:[9] Loss: 0.574 | Acc: 80.573
+2025-08-20 04:48:00 - main - INFO - Validation: [9] Loss: 0.631 | Acc: 79.800
+2025-08-20 04:48:04 - main - INFO - Train:[10] Loss: 0.562 | Acc: 81.020
+2025-08-20 04:48:06 - main - INFO - Validation: [10] Loss: 0.753 | Acc: 76.053
+2025-08-20 04:48:10 - main - INFO - Train:[11] Loss: 0.561 | Acc: 81.453
+2025-08-20 04:48:12 - main - INFO - Validation: [11] Loss: 0.572 | Acc: 81.427
+2025-08-20 04:48:16 - main - INFO - Train:[12] Loss: 0.573 | Acc: 80.880
+2025-08-20 04:48:18 - main - INFO - Validation: [12] Loss: 0.542 | Acc: 81.707
+2025-08-20 04:48:18 - main - INFO - Saved main_2.pth with val_acc=81.707!
+2025-08-20 04:48:22 - main - INFO - Train:[13] Loss: 0.539 | Acc: 82.207
+2025-08-20 04:48:25 - main - INFO - Validation: [13] Loss: 0.787 | Acc: 76.560
+2025-08-20 04:48:28 - main - INFO - Train:[14] Loss: 0.563 | Acc: 81.293
+2025-08-20 04:48:31 - main - INFO - Validation: [14] Loss: 0.767 | Acc: 75.287
+2025-08-20 04:48:35 - main - INFO - Train:[15] Loss: 0.342 | Acc: 88.867
+2025-08-20 04:48:37 - main - INFO - Validation: [15] Loss: 0.218 | Acc: 93.027
+2025-08-20 04:48:38 - main - INFO - Saved main_2.pth with val_acc=93.027!
+2025-08-20 04:48:41 - main - INFO - Train:[16] Loss: 0.244 | Acc: 91.893
+2025-08-20 04:48:44 - main - INFO - Validation: [16] Loss: 0.181 | Acc: 94.160
+2025-08-20 04:48:44 - main - INFO - Saved main_2.pth with val_acc=94.160!
+2025-08-20 04:48:48 - main - INFO - Train:[17] Loss: 0.222 | Acc: 92.740
+2025-08-20 04:48:50 - main - INFO - Validation: [17] Loss: 0.157 | Acc: 95.047
+2025-08-20 04:48:50 - main - INFO - Saved main_2.pth with val_acc=95.047!
+2025-08-20 04:48:54 - main - INFO - Train:[18] Loss: 0.197 | Acc: 93.513
+2025-08-20 04:48:56 - main - INFO - Validation: [18] Loss: 0.143 | Acc: 95.320
+2025-08-20 04:48:57 - main - INFO - Saved main_2.pth with val_acc=95.320!
+2025-08-20 04:49:00 - main - INFO - Train:[19] Loss: 0.181 | Acc: 93.813
+2025-08-20 04:49:03 - main - INFO - Validation: [19] Loss: 0.131 | Acc: 95.927
+2025-08-20 04:49:03 - main - INFO - Saved main_2.pth with val_acc=95.927!
+2025-08-20 04:49:07 - main - INFO - Train:[20] Loss: 0.165 | Acc: 94.640
+2025-08-20 04:49:09 - main - INFO - Validation: [20] Loss: 0.118 | Acc: 96.220
+2025-08-20 04:49:09 - main - INFO - Saved main_2.pth with val_acc=96.220!
+2025-08-20 04:49:13 - main - INFO - Train:[21] Loss: 0.149 | Acc: 94.927
+2025-08-20 04:49:16 - main - INFO - Validation: [21] Loss: 0.103 | Acc: 96.733
+2025-08-20 04:49:16 - main - INFO - Saved main_2.pth with val_acc=96.733!
+2025-08-20 04:49:20 - main - INFO - Train:[22] Loss: 0.129 | Acc: 95.847
+2025-08-20 04:49:22 - main - INFO - Validation: [22] Loss: 0.095 | Acc: 96.953
+2025-08-20 04:49:23 - main - INFO - Saved main_2.pth with val_acc=96.953!
+2025-08-20 04:49:26 - main - INFO - Train:[23] Loss: 0.134 | Acc: 95.833
+2025-08-20 04:49:29 - main - INFO - Validation: [23] Loss: 0.086 | Acc: 97.247
+2025-08-20 04:49:29 - main - INFO - Saved main_2.pth with val_acc=97.247!
+2025-08-20 04:49:32 - main - INFO - Train:[24] Loss: 0.127 | Acc: 95.800
+2025-08-20 04:49:35 - main - INFO - Validation: [24] Loss: 0.080 | Acc: 97.560
+2025-08-20 04:49:35 - main - INFO - Saved main_2.pth with val_acc=97.560!
+2025-08-20 04:49:38 - main - INFO - Train:[25] Loss: 0.105 | Acc: 96.607
+2025-08-20 04:49:41 - main - INFO - Validation: [25] Loss: 0.071 | Acc: 97.827
+2025-08-20 04:49:41 - main - INFO - Saved main_2.pth with val_acc=97.827!
+2025-08-20 04:49:45 - main - INFO - Train:[26] Loss: 0.100 | Acc: 96.767
+2025-08-20 04:49:47 - main - INFO - Validation: [26] Loss: 0.065 | Acc: 98.027
+2025-08-20 04:49:47 - main - INFO - Saved main_2.pth with val_acc=98.027!
+2025-08-20 04:49:51 - main - INFO - Train:[27] Loss: 0.096 | Acc: 97.093
+2025-08-20 04:49:53 - main - INFO - Validation: [27] Loss: 0.063 | Acc: 98.113
+2025-08-20 04:49:54 - main - INFO - Saved main_2.pth with val_acc=98.113!
+2025-08-20 04:49:57 - main - INFO - Train:[28] Loss: 0.091 | Acc: 97.200
+2025-08-20 04:50:00 - main - INFO - Validation: [28] Loss: 0.063 | Acc: 98.180
+2025-08-20 04:50:00 - main - INFO - Saved main_2.pth with val_acc=98.180!
+2025-08-20 04:50:03 - main - INFO - Train:[29] Loss: 0.095 | Acc: 97.000
+2025-08-20 04:50:06 - main - INFO - Validation: [29] Loss: 0.061 | Acc: 98.200
+2025-08-20 04:50:06 - main - INFO - Saved main_2.pth with val_acc=98.200!
+2025-08-20 04:50:08 - main - INFO - Test: [29] Loss: 1.098 | Acc: 72.860
+2025-08-20 04:50:08 - main - INFO - Cycle: 3
+2025-08-20 04:50:08 - main - INFO - Cycle 3: sample range: 15000 -> 20000 (length: 5000, unlabeled length: 5000)
+2025-08-20 04:50:21 - main - INFO - Cycle 3: Added 5000 new samples, total labeled: 20000
+2025-08-20 04:50:21 - main - INFO - >> Labeled length: 20000
+2025-08-20 04:50:25 - main - INFO - Train:[0] Loss: 0.625 | Acc: 79.310
+2025-08-20 04:50:29 - main - INFO - Validation: [0] Loss: 1.109 | Acc: 69.265
+2025-08-20 04:50:29 - main - INFO - Saved main_3.pth with val_acc=69.265!
+2025-08-20 04:50:33 - main - INFO - Train:[1] Loss: 0.599 | Acc: 79.630
+2025-08-20 04:50:37 - main - INFO - Validation: [1] Loss: 0.582 | Acc: 80.820
+2025-08-20 04:50:37 - main - INFO - Saved main_3.pth with val_acc=80.820!
+2025-08-20 04:50:41 - main - INFO - Train:[2] Loss: 0.568 | Acc: 80.925
+2025-08-20 04:50:45 - main - INFO - Validation: [2] Loss: 0.712 | Acc: 76.810
+2025-08-20 04:50:49 - main - INFO - Train:[3] Loss: 0.559 | Acc: 81.330
+2025-08-20 04:50:52 - main - INFO - Validation: [3] Loss: 0.621 | Acc: 79.615
+2025-08-20 04:50:57 - main - INFO - Train:[4] Loss: 0.554 | Acc: 81.810
+2025-08-20 04:51:00 - main - INFO - Validation: [4] Loss: 0.669 | Acc: 76.800
+2025-08-20 04:51:05 - main - INFO - Train:[5] Loss: 0.563 | Acc: 81.275
+2025-08-20 04:51:08 - main - INFO - Validation: [5] Loss: 0.554 | Acc: 81.445
+2025-08-20 04:51:08 - main - INFO - Saved main_3.pth with val_acc=81.445!
+2025-08-20 04:51:13 - main - INFO - Train:[6] Loss: 0.544 | Acc: 81.595
+2025-08-20 04:51:16 - main - INFO - Validation: [6] Loss: 0.558 | Acc: 81.375
+2025-08-20 04:51:21 - main - INFO - Train:[7] Loss: 0.548 | Acc: 81.690
+2025-08-20 04:51:24 - main - INFO - Validation: [7] Loss: 0.701 | Acc: 77.070
+2025-08-20 04:51:29 - main - INFO - Train:[8] Loss: 0.549 | Acc: 81.845
+2025-08-20 04:51:32 - main - INFO - Validation: [8] Loss: 0.833 | Acc: 73.490
+2025-08-20 04:51:37 - main - INFO - Train:[9] Loss: 0.537 | Acc: 82.050
+2025-08-20 04:51:40 - main - INFO - Validation: [9] Loss: 0.867 | Acc: 72.295
+2025-08-20 04:51:45 - main - INFO - Train:[10] Loss: 0.515 | Acc: 82.620
+2025-08-20 04:51:48 - main - INFO - Validation: [10] Loss: 0.544 | Acc: 82.200
+2025-08-20 04:51:48 - main - INFO - Saved main_3.pth with val_acc=82.200!
+2025-08-20 04:51:53 - main - INFO - Train:[11] Loss: 0.508 | Acc: 83.120
+2025-08-20 04:51:56 - main - INFO - Validation: [11] Loss: 0.826 | Acc: 75.510
+2025-08-20 04:52:00 - main - INFO - Train:[12] Loss: 0.509 | Acc: 82.930
+2025-08-20 04:52:04 - main - INFO - Validation: [12] Loss: 0.642 | Acc: 79.490
+2025-08-20 04:52:08 - main - INFO - Train:[13] Loss: 0.526 | Acc: 82.405
+2025-08-20 04:52:12 - main - INFO - Validation: [13] Loss: 0.649 | Acc: 79.075
+2025-08-20 04:52:16 - main - INFO - Train:[14] Loss: 0.507 | Acc: 83.135
+2025-08-20 04:52:20 - main - INFO - Validation: [14] Loss: 0.691 | Acc: 77.370
+2025-08-20 04:52:24 - main - INFO - Train:[15] Loss: 0.304 | Acc: 90.040
+2025-08-20 04:52:28 - main - INFO - Validation: [15] Loss: 0.182 | Acc: 94.220
+2025-08-20 04:52:28 - main - INFO - Saved main_3.pth with val_acc=94.220!
+2025-08-20 04:52:32 - main - INFO - Train:[16] Loss: 0.215 | Acc: 92.805
+2025-08-20 04:52:36 - main - INFO - Validation: [16] Loss: 0.147 | Acc: 95.285
+2025-08-20 04:52:36 - main - INFO - Saved main_3.pth with val_acc=95.285!
+2025-08-20 04:52:41 - main - INFO - Train:[17] Loss: 0.185 | Acc: 93.930
+2025-08-20 04:52:44 - main - INFO - Validation: [17] Loss: 0.130 | Acc: 95.855
+2025-08-20 04:52:44 - main - INFO - Saved main_3.pth with val_acc=95.855!
+2025-08-20 04:52:49 - main - INFO - Train:[18] Loss: 0.167 | Acc: 94.590
+2025-08-20 04:52:52 - main - INFO - Validation: [18] Loss: 0.113 | Acc: 96.300
+2025-08-20 04:52:53 - main - INFO - Saved main_3.pth with val_acc=96.300!
+2025-08-20 04:52:57 - main - INFO - Train:[19] Loss: 0.144 | Acc: 95.340
+2025-08-20 04:53:00 - main - INFO - Validation: [19] Loss: 0.096 | Acc: 96.965
+2025-08-20 04:53:01 - main - INFO - Saved main_3.pth with val_acc=96.965!
+2025-08-20 04:53:05 - main - INFO - Train:[20] Loss: 0.130 | Acc: 95.685
+2025-08-20 04:53:09 - main - INFO - Validation: [20] Loss: 0.089 | Acc: 97.160
+2025-08-20 04:53:09 - main - INFO - Saved main_3.pth with val_acc=97.160!
+2025-08-20 04:53:14 - main - INFO - Train:[21] Loss: 0.125 | Acc: 96.005
+2025-08-20 04:53:17 - main - INFO - Validation: [21] Loss: 0.072 | Acc: 97.835
+2025-08-20 04:53:17 - main - INFO - Saved main_3.pth with val_acc=97.835!
+2025-08-20 04:53:21 - main - INFO - Train:[22] Loss: 0.111 | Acc: 96.340
+2025-08-20 04:53:25 - main - INFO - Validation: [22] Loss: 0.068 | Acc: 97.880
+2025-08-20 04:53:25 - main - INFO - Saved main_3.pth with val_acc=97.880!
+2025-08-20 04:53:30 - main - INFO - Train:[23] Loss: 0.104 | Acc: 96.430
+2025-08-20 04:53:33 - main - INFO - Validation: [23] Loss: 0.066 | Acc: 97.955
+2025-08-20 04:53:33 - main - INFO - Saved main_3.pth with val_acc=97.955!
+2025-08-20 04:53:38 - main - INFO - Train:[24] Loss: 0.095 | Acc: 96.880
+2025-08-20 04:53:41 - main - INFO - Validation: [24] Loss: 0.057 | Acc: 98.160
+2025-08-20 04:53:41 - main - INFO - Saved main_3.pth with val_acc=98.160!
+2025-08-20 04:53:46 - main - INFO - Train:[25] Loss: 0.079 | Acc: 97.490
+2025-08-20 04:53:49 - main - INFO - Validation: [25] Loss: 0.047 | Acc: 98.670
+2025-08-20 04:53:49 - main - INFO - Saved main_3.pth with val_acc=98.670!
+2025-08-20 04:53:54 - main - INFO - Train:[26] Loss: 0.073 | Acc: 97.695
+2025-08-20 04:53:57 - main - INFO - Validation: [26] Loss: 0.043 | Acc: 98.795
+2025-08-20 04:53:57 - main - INFO - Saved main_3.pth with val_acc=98.795!
+2025-08-20 04:54:02 - main - INFO - Train:[27] Loss: 0.066 | Acc: 98.035
+2025-08-20 04:54:05 - main - INFO - Validation: [27] Loss: 0.042 | Acc: 98.825
+2025-08-20 04:54:06 - main - INFO - Saved main_3.pth with val_acc=98.825!
+2025-08-20 04:54:10 - main - INFO - Train:[28] Loss: 0.064 | Acc: 98.025
+2025-08-20 04:54:14 - main - INFO - Validation: [28] Loss: 0.041 | Acc: 98.770
+2025-08-20 04:54:18 - main - INFO - Train:[29] Loss: 0.061 | Acc: 98.175
+2025-08-20 04:54:22 - main - INFO - Validation: [29] Loss: 0.039 | Acc: 98.875
+2025-08-20 04:54:22 - main - INFO - Saved main_3.pth with val_acc=98.875!
+2025-08-20 04:54:23 - main - INFO - Test: [29] Loss: 1.039 | Acc: 75.300
+2025-08-20 04:54:23 - main - INFO - Cycle: 4
+2025-08-20 04:54:24 - main - INFO - Cycle 4: sample range: 20000 -> 50000 (length: 30000, unlabeled length: 30000)
+2025-08-20 04:55:39 - main - INFO - Cycle 4: Added 5000 new samples, total labeled: 25000
+2025-08-20 04:55:39 - main - INFO - >> Labeled length: 25000
+2025-08-20 04:55:45 - main - INFO - Train:[0] Loss: 0.797 | Acc: 72.824
+2025-08-20 04:55:50 - main - INFO - Validation: [0] Loss: 0.959 | Acc: 67.280
+2025-08-20 04:55:50 - main - INFO - Saved main_4.pth with val_acc=67.280!
+2025-08-20 04:55:56 - main - INFO - Train:[1] Loss: 0.725 | Acc: 75.188
+2025-08-20 04:56:00 - main - INFO - Validation: [1] Loss: 1.187 | Acc: 62.624
+2025-08-20 04:56:06 - main - INFO - Train:[2] Loss: 0.698 | Acc: 75.972
+2025-08-20 04:56:10 - main - INFO - Validation: [2] Loss: 0.781 | Acc: 72.132
+2025-08-20 04:56:10 - main - INFO - Saved main_4.pth with val_acc=72.132!
+2025-08-20 04:56:16 - main - INFO - Train:[3] Loss: 0.675 | Acc: 76.896
+2025-08-20 04:56:20 - main - INFO - Validation: [3] Loss: 0.923 | Acc: 68.732
+2025-08-20 04:56:26 - main - INFO - Train:[4] Loss: 0.677 | Acc: 76.864
+2025-08-20 04:56:30 - main - INFO - Validation: [4] Loss: 0.675 | Acc: 76.912
+2025-08-20 04:56:30 - main - INFO - Saved main_4.pth with val_acc=76.912!
+2025-08-20 04:56:36 - main - INFO - Train:[5] Loss: 0.659 | Acc: 77.508
+2025-08-20 04:56:40 - main - INFO - Validation: [5] Loss: 0.809 | Acc: 72.628
+2025-08-20 04:56:46 - main - INFO - Train:[6] Loss: 0.669 | Acc: 77.056
+2025-08-20 04:56:50 - main - INFO - Validation: [6] Loss: 0.994 | Acc: 69.644
+2025-08-20 04:56:55 - main - INFO - Train:[7] Loss: 0.648 | Acc: 77.408
+2025-08-20 04:56:59 - main - INFO - Validation: [7] Loss: 0.851 | Acc: 71.044
+2025-08-20 04:57:05 - main - INFO - Train:[8] Loss: 0.631 | Acc: 78.164
+2025-08-20 04:57:09 - main - INFO - Validation: [8] Loss: 0.698 | Acc: 76.284
+2025-08-20 04:57:15 - main - INFO - Train:[9] Loss: 0.643 | Acc: 77.944
+2025-08-20 04:57:19 - main - INFO - Validation: [9] Loss: 0.945 | Acc: 69.924
+2025-08-20 04:57:25 - main - INFO - Train:[10] Loss: 0.639 | Acc: 78.028
+2025-08-20 04:57:30 - main - INFO - Validation: [10] Loss: 1.074 | Acc: 67.096
+2025-08-20 04:57:35 - main - INFO - Train:[11] Loss: 0.622 | Acc: 78.584
+2025-08-20 04:57:40 - main - INFO - Validation: [11] Loss: 0.706 | Acc: 75.868
+2025-08-20 04:57:46 - main - INFO - Train:[12] Loss: 0.614 | Acc: 79.032
+2025-08-20 04:57:50 - main - INFO - Validation: [12] Loss: 0.632 | Acc: 77.896
+2025-08-20 04:57:51 - main - INFO - Saved main_4.pth with val_acc=77.896!
+2025-08-20 04:57:56 - main - INFO - Train:[13] Loss: 0.609 | Acc: 78.940
+2025-08-20 04:58:01 - main - INFO - Validation: [13] Loss: 0.657 | Acc: 78.068
+2025-08-20 04:58:01 - main - INFO - Saved main_4.pth with val_acc=78.068!
+2025-08-20 04:58:07 - main - INFO - Train:[14] Loss: 0.612 | Acc: 79.228
+2025-08-20 04:58:11 - main - INFO - Validation: [14] Loss: 0.748 | Acc: 74.728
+2025-08-20 04:58:17 - main - INFO - Train:[15] Loss: 0.364 | Acc: 87.500
+2025-08-20 04:58:21 - main - INFO - Validation: [15] Loss: 0.240 | Acc: 91.972
+2025-08-20 04:58:21 - main - INFO - Saved main_4.pth with val_acc=91.972!
+2025-08-20 04:58:27 - main - INFO - Train:[16] Loss: 0.279 | Acc: 90.432
+2025-08-20 04:58:31 - main - INFO - Validation: [16] Loss: 0.199 | Acc: 93.684
+2025-08-20 04:58:31 - main - INFO - Saved main_4.pth with val_acc=93.684!
+2025-08-20 04:58:37 - main - INFO - Train:[17] Loss: 0.244 | Acc: 91.716
+2025-08-20 04:58:41 - main - INFO - Validation: [17] Loss: 0.174 | Acc: 94.428
+2025-08-20 04:58:41 - main - INFO - Saved main_4.pth with val_acc=94.428!
+2025-08-20 04:58:47 - main - INFO - Train:[18] Loss: 0.212 | Acc: 92.764
+2025-08-20 04:58:51 - main - INFO - Validation: [18] Loss: 0.153 | Acc: 95.100
+2025-08-20 04:58:52 - main - INFO - Saved main_4.pth with val_acc=95.100!
+2025-08-20 04:58:57 - main - INFO - Train:[19] Loss: 0.196 | Acc: 93.440
+2025-08-20 04:59:01 - main - INFO - Validation: [19] Loss: 0.151 | Acc: 95.144
+2025-08-20 04:59:01 - main - INFO - Saved main_4.pth with val_acc=95.144!
+2025-08-20 04:59:07 - main - INFO - Train:[20] Loss: 0.178 | Acc: 93.944
+2025-08-20 04:59:11 - main - INFO - Validation: [20] Loss: 0.123 | Acc: 96.060
+2025-08-20 04:59:11 - main - INFO - Saved main_4.pth with val_acc=96.060!
+2025-08-20 04:59:17 - main - INFO - Train:[21] Loss: 0.167 | Acc: 94.272
+2025-08-20 04:59:21 - main - INFO - Validation: [21] Loss: 0.115 | Acc: 96.432
+2025-08-20 04:59:21 - main - INFO - Saved main_4.pth with val_acc=96.432!
+2025-08-20 04:59:27 - main - INFO - Train:[22] Loss: 0.149 | Acc: 94.916
+2025-08-20 04:59:31 - main - INFO - Validation: [22] Loss: 0.101 | Acc: 96.764
+2025-08-20 04:59:31 - main - INFO - Saved main_4.pth with val_acc=96.764!
+2025-08-20 04:59:37 - main - INFO - Train:[23] Loss: 0.139 | Acc: 95.292
+2025-08-20 04:59:41 - main - INFO - Validation: [23] Loss: 0.088 | Acc: 97.184
+2025-08-20 04:59:41 - main - INFO - Saved main_4.pth with val_acc=97.184!
+2025-08-20 04:59:48 - main - INFO - Train:[24] Loss: 0.131 | Acc: 95.488
+2025-08-20 04:59:52 - main - INFO - Validation: [24] Loss: 0.079 | Acc: 97.504
+2025-08-20 04:59:52 - main - INFO - Saved main_4.pth with val_acc=97.504!
+2025-08-20 04:59:58 - main - INFO - Train:[25] Loss: 0.102 | Acc: 96.644
+2025-08-20 05:00:02 - main - INFO - Validation: [25] Loss: 0.064 | Acc: 98.084
+2025-08-20 05:00:02 - main - INFO - Saved main_4.pth with val_acc=98.084!
+2025-08-20 05:00:08 - main - INFO - Train:[26] Loss: 0.092 | Acc: 96.984
+2025-08-20 05:00:12 - main - INFO - Validation: [26] Loss: 0.061 | Acc: 98.248
+2025-08-20 05:00:12 - main - INFO - Saved main_4.pth with val_acc=98.248!
+2025-08-20 05:00:18 - main - INFO - Train:[27] Loss: 0.087 | Acc: 97.196
+2025-08-20 05:00:22 - main - INFO - Validation: [27] Loss: 0.057 | Acc: 98.332
+2025-08-20 05:00:22 - main - INFO - Saved main_4.pth with val_acc=98.332!
+2025-08-20 05:00:28 - main - INFO - Train:[28] Loss: 0.088 | Acc: 97.192
+2025-08-20 05:00:32 - main - INFO - Validation: [28] Loss: 0.055 | Acc: 98.456
+2025-08-20 05:00:32 - main - INFO - Saved main_4.pth with val_acc=98.456!
+2025-08-20 05:00:38 - main - INFO - Train:[29] Loss: 0.079 | Acc: 97.492
+2025-08-20 05:00:42 - main - INFO - Validation: [29] Loss: 0.052 | Acc: 98.512
+2025-08-20 05:00:43 - main - INFO - Saved main_4.pth with val_acc=98.512!
+2025-08-20 05:00:44 - main - INFO - Test: [29] Loss: 0.860 | Acc: 78.620

@@ -42,6 +42,7 @@ def get_args():
     # Model and training
     parser.add_argument('--net', default='vgg16', type=str, help='Network architecture')
     parser.add_argument('--epochs', default=100, type=int, help='Training epochs per cycle')
+    parser.add_argument('--milestones', nargs='+', type=int, default=[30, 60, 90], help='Learning rate schedule milestones')
     parser.add_argument('--batch_size', default=128, type=int, help='Batch size')
     parser.add_argument('--lr', default=0.1, type=float, help='Learning rate')
     
@@ -94,6 +95,7 @@ def generate_experiment_command(args, strategy: str, seed: int, output_subdir: s
         '--sampling', strategy,
         '--save', output_subdir,
         '--epochs', str(args.epochs),
+        '--milestones'] + [str(m) for m in args.milestones] + [
         '--batch_size', str(args.batch_size),
         '--lr', str(args.lr),
         '--addendum', str(args.addendum),
