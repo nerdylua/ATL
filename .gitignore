@@ -34,35 +34,52 @@ Markdown/
 .DS_Store
 Thumbs.db
 
-# Logs & runtime outputs
-nohup.out
-*.log
-log.csv
-cycle_*_metrics.json
-main_best.txt
-
 # Large raw dataset archives (avoid committing)
 data/*.tar.gz
 data/*.zip
 data/*.tgz
 data/*.tar
 
-# Model weights & large artifacts (uncomment if you want to exclude all)
+# Model weights & large artifacts - ALL .pth and .npy files
+*.pth
+*.npy
 weights/*.pth
 weights/*.npy
 weights/feats_*.npy
 weights/unlabeled_pool.txt
 weights/checkpoint_*.pth
 
+# Test experiment directories - model weights and arrays
+test_*/*.pth
+test_*/*.npy
+test_*/**/*.pth
+test_*/**/*.npy
+
+# Specific test directories
+test_class_balanced/*.pth
+test_class_balanced/*.npy
+test_confidence*/*.pth
+test_confidence*/*.npy
+test_entropy*/*.pth
+test_entropy*/*.npy
+test_kmeans*/*.pth
+test_kmeans*/*.npy
+test_proportional*/*.pth
+test_proportional*/*.npy
+test_random*/*.pth
+test_random*/*.npy
+
+# Benchmark results directories
+benchmark_results/**/*.pth
+benchmark_results/**/*.npy
+*_benchmark_results/**/*.pth
+*_benchmark_results/**/*.npy
+
 # Intermediate numpy arrays / caches
 feats_*.npy
-*.npy
 
 # Coverage / testing
 .coverage
 htmlcov/
 coverage.xml
 pytest_cache/
-
-# Node / frontend (if ever added)
-node_modules/

@@ -1,0 +1,14 @@
+{
+  "cycle": 0,
+  "epochs_run": 30,
+  "train_loss_last": 0.3947047270834446,
+  "train_acc_last": 87.46,
+  "val_loss_last": 0.3400781635195017,
+  "val_acc_last": 88.94,
+  "test_loss": 1.4178881880640983,
+  "test_acc": 61.45,
+  "sampling": "class_balanced",
+  "first_rule": "high1st",
+  "labeled_size": 5000,
+  "selected_samples_count": 0
+}
