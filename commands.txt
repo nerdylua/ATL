@@ -239,7 +239,7 @@ CUDA_VISIBLE_DEVICES=1 python benchmark_strategies.py \
     --datapath datasets \
     --sorted_dataset_path weights/unlabeled_pool.txt \
     --net vgg16 \
-    --epochs 3 \
+    --epochs 30 \
     --milestones 2 \
     --strategies confidence entropy rand \
     --seeds 0 1 \

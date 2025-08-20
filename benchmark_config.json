@@ -3,7 +3,7 @@
   "datapath": "datasets",
   "sorted_dataset_path": "weights/unlabeled_pool.txt",
   "net": "vgg16",
-  "epochs": 3,
+  "epochs": 30,
   "milestones": [2],
   "batch_size": 128,
   "lr": 0.1,
@@ -17,7 +17,7 @@
   "fallback_strategy": "rand",
   "uncertainty_min_var": 1e-6,
   "load_rotation_weights": "weights/rotation.pth",
-  "output_dir": "benchmark_results",
+  "output_dir": "dry_benchmark_results",
   "parallel": false,
   "max_workers": 4,
   "dry_run": false
